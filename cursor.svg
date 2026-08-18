@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b8ff6a"/>
+      <stop offset="100%" stop-color="#00ff66"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.1" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <path d="M12 30 L7 8 26 26Z" fill="#0b120c" stroke="url(#horn)" stroke-width="2.2" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M52 30 L57 8 38 26Z" fill="#0b120c" stroke="url(#horn)" stroke-width="2.2" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M22 24 32 16 42 24 40 48 32 58 24 48Z" fill="#121812" stroke="#00ff66" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M26 32 30 29 30 37Z" fill="#00ff66"/>
+  <path d="M38 32 34 29 34 37Z" fill="#00ff66"/>
+  <path d="M30 40 32 52 34 40" fill="none" stroke="#00ff66" stroke-width="1.2"/>
+</svg>

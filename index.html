@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z67 — The Ultimate Mind Virus</title>
+  <meta name="description" content="Z67 is the ultimate mind virus spreading across the chain. Once it infects your wallet, there's no cure. Pure meme contagion." />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <script>
+    if (/[?&]full=1/.test(location.search)) document.documentElement.classList.add("shot-full");
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: "#020805",
+            "void-2": "#04140c",
+            "void-3": "#072015",
+            neon: "#00ff66",
+            acid: "#39ff14",
+            lime: "#b8ff6a",
+            moss: "#8fb89a",
+          },
+          fontFamily: {
+            display: ["Orbitron", "sans-serif"],
+            body: ["Rajdhani", "sans-serif"],
+            mono: ["Share Tech Mono", "ui-monospace", "monospace"],
+          },
+          boxShadow: {
+            neon: "0 0 20px rgba(0,255,102,.35), 0 0 60px rgba(0,255,102,.12)",
+            "neon-lg": "0 0 30px rgba(0,255,102,.5), 0 0 90px rgba(0,255,102,.18)",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --neon: #00ff66;
+      --acid: #39ff14;
+      --void: #020805;
+    }
+
+    html, body, a, button, input, [role="button"] {
+      cursor: url("cursor.svg") 12 2, url("cursor.png") 16 2, url("bull-cursor.jpg") 16 2, auto;
+    }
+
+    body {
+      background: var(--void);
+      color: #e9ffe9;
+      font-family: "Rajdhani", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hex-grid {
+      background-image:
+        linear-gradient(rgba(0, 255, 102, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 102, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .scanlines::before {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.12) 0px,
+        rgba(0, 0, 0, 0.12) 1px,
+        transparent 2px,
+        transparent 4px
+      );
+      mix-blend-mode: overlay;
+      opacity: 0.35;
+    }
+
+    .vignette::after {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 12px rgba(0, 255, 102, 0.65), 0 0 32px rgba(0, 255, 102, 0.25);
+    }
+
+    .logo-orbit {
+      animation: orbit-spin 18s linear infinite;
+    }
+
+    .logo-pulse {
+      animation: logo-breathe 3.6s ease-in-out infinite;
+    }
+
+    .float-slow {
+      animation: floaty 7s ease-in-out infinite;
+    }
+
+    .glitch {
+      position: relative;
+    }
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 0);
+    }
+    .glitch::before {
+      color: #39ff14;
+      transform: translate(2px, -1px);
+      opacity: 0.55;
+      mix-blend-mode: screen;
+      animation: glitch-a 3.2s infinite linear alternate-reverse;
+    }
+    .glitch::after {
+      color: #00ffc8;
+      transform: translate(-2px, 1px);
+      opacity: 0.4;
+      mix-blend-mode: screen;
+      animation: glitch-b 2.4s infinite linear alternate-reverse;
+    }
+
+    .tape {
+      background: repeating-linear-gradient(
+        -45deg,
+        #06180e,
+        #06180e 12px,
+        #00ff66 12px,
+        #00ff66 24px
+      );
+    }
+
+    .card-hex {
+      background:
+        linear-gradient(180deg, rgba(0, 255, 102, 0.08), rgba(2, 8, 5, 0.9)),
+        url("infection-bg.jpg") center / cover;
+      border: 1px solid rgba(0, 255, 102, 0.28);
+      box-shadow: inset 0 0 40px rgba(0, 255, 102, 0.06), 0 0 24px rgba(0, 255, 102, 0.08);
+    }
+
+    .step-num {
+      background: linear-gradient(180deg, #39ff14, #00c853);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    .marquee {
+      animation: marquee 28s linear infinite;
+    }
+
+    .nav-blur {
+      background: rgba(2, 8, 5, 0.72);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 255, 102, 0.18);
+    }
+
+    .btn-neon {
+      background: linear-gradient(180deg, #39ff14 0%, #00e05a 100%);
+      color: #021208;
+      box-shadow: 0 0 0 1px rgba(184, 255, 106, 0.4), 0 0 22px rgba(0, 255, 102, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-neon:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.08);
+      box-shadow: 0 0 0 1px #b8ff6a, 0 0 36px rgba(0, 255, 102, 0.55);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(0, 255, 102, 0.55);
+      color: #b8ff6a;
+      background: rgba(0, 255, 102, 0.05);
+      box-shadow: inset 0 0 16px rgba(0, 255, 102, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      background: rgba(0, 255, 102, 0.12);
+      box-shadow: 0 0 24px rgba(0, 255, 102, 0.25);
+    }
+
+    .ca-bar {
+      background: rgba(0, 20, 10, 0.75);
+      border: 1px solid rgba(0, 255, 102, 0.3);
+      box-shadow: inset 0 0 20px rgba(0, 255, 102, 0.06);
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .chart-frame {
+      border: 1px solid rgba(0, 255, 102, 0.35);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 255, 102, 0.15), inset 0 0 40px rgba(0, 255, 102, 0.04);
+    }
+
+    @keyframes orbit-spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes logo-breathe {
+      0%, 100% { filter: drop-shadow(0 0 16px rgba(0,255,102,.45)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 38px rgba(0,255,102,.85)); transform: scale(1.03); }
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    @keyframes glitch-a {
+      0% { clip-path: inset(20% 0 60% 0); }
+      40% { clip-path: inset(70% 0 5% 0); }
+      100% { clip-path: inset(10% 0 40% 0); }
+    }
+    @keyframes glitch-b {
+      0% { clip-path: inset(60% 0 10% 0); }
+      50% { clip-path: inset(5% 0 70% 0); }
+      100% { clip-path: inset(40% 0 20% 0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      92% { opacity: 1; }
+      93% { opacity: 0.7; }
+      94% { opacity: 1; }
+    }
+
+    .flicker { animation: flicker 4s infinite; }
+
+    html.shot-full .min-h-screen { min-height: 860px !important; }
+    html.shot-full { scroll-behavior: auto; }
+
+    .mobile-only { display: flex !important; }
+    @media (min-width: 768px) {
+      .mobile-only { display: none !important; }
+    }
+
+    @media (max-width: 767px) {
+      .glitch::before, .glitch::after { display: none; }
+    }
+  </style>
+</head>
+<body class="scanlines vignette hex-grid">
+  <canvas id="particles"></canvas>
+
+  <div class="fixed top-0 left-0 right-0 z-[90] tape h-1.5"></div>
+
+  <header class="nav-blur fixed top-1.5 left-0 right-0 z-[95]">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+      <a href="#top" class="flex min-w-0 items-center gap-3">
+        <img src="logo-round.png" alt="Z67 logo" class="h-11 w-11 shrink-0 rounded-full shadow-neon" />
+        <div class="leading-none">
+          <div class="font-display text-lg font-extrabold tracking-[0.22em] text-white">Z67</div>
+          <div class="hidden font-mono text-[10px] uppercase tracking-[0.28em] text-neon sm:block">Mind Virus</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-8 font-display text-[11px] font-bold uppercase tracking-[0.22em] text-moss md:flex">
+        <a href="#infection" class="transition hover:text-neon">Infection</a>
+        <a href="#howtobuy" class="transition hover:text-neon">How to Buy</a>
+        <a href="#chart" class="transition hover:text-neon">Chart</a>
+        <a href="#spread" class="transition hover:text-neon">Spread</a>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+        <a href="https://t.me/Z67sol" target="_blank" rel="noopener noreferrer" class="hidden h-9 w-9 items-center justify-center rounded-full border border-neon/30 bg-void-2/80 sm:flex" aria-label="Telegram">
+          <img src="tg.png" alt="Telegram" class="h-7 w-7 object-contain" />
+        </a>
+        <a href="https://x.com/Z67sol" target="_blank" rel="noopener noreferrer" class="hidden h-9 w-9 items-center justify-center rounded-full border border-neon/30 bg-void-2/80 sm:flex" aria-label="X">
+          <img src="x.png" alt="X" class="h-5 w-5 object-contain" />
+        </a>
+        <a href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump" target="_blank" rel="noopener noreferrer" class="btn-neon hidden whitespace-nowrap rounded-md px-4 py-2 font-display text-[11px] font-extrabold uppercase tracking-[0.16em] sm:inline-flex">
+          Buy Now
+        </a>
+        <button id="menuBtn" class="mobile-only h-10 w-10 items-center justify-center rounded-md border-2 border-[#00ff66] bg-[#072015] text-[#00ff66]" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileNav" class="hidden border-t border-neon/15 px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 font-display text-xs font-bold uppercase tracking-[0.22em] text-lime">
+        <a href="#infection">Infection</a>
+        <a href="#howtobuy">How to Buy</a>
+        <a href="#chart">Chart</a>
+        <a href="#spread">Spread</a>
+        <a href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump" target="_blank" rel="noopener noreferrer" class="btn-neon mt-1 inline-flex w-fit rounded-md px-4 py-2">Buy Now</a>
+        <div class="flex gap-3 pt-2">
+          <a href="https://t.me/Z67sol" target="_blank" rel="noopener noreferrer"><img src="tg.png" alt="Telegram" class="h-8 w-8" /></a>
+          <a href="https://x.com/Z67sol" target="_blank" rel="noopener noreferrer" class="flex h-8 w-8 items-center justify-center rounded-full bg-void-3"><img src="x.png" alt="X" class="h-5 w-5" /></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <section class="relative min-h-screen overflow-hidden pt-28">
+      <div class="pointer-events-none absolute inset-0">
+        <img src="infection-bg.jpg" alt="" class="h-full w-full object-cover opacity-40" />
+        <div class="absolute inset-0 bg-gradient-to-b from-void/70 via-void/55 to-void"></div>
+      </div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-6 md:grid-cols-2 md:px-6 md:pb-24 md:pt-10">
+        <div class="relative mx-auto flex w-full max-w-md items-center justify-center">
+          <img src="hex-virus.jpg" alt="" class="pointer-events-none absolute -left-10 top-0 hidden w-28 rounded-full opacity-50 float-slow sm:block" />
+          <img src="hex-virus.jpg" alt="" class="pointer-events-none absolute -right-8 bottom-6 hidden w-24 rounded-full opacity-40 float-slow sm:block" style="animation-delay: -2s" />
+          <div class="relative">
+            <div class="logo-orbit pointer-events-none absolute -inset-8 rounded-full border border-dashed border-neon/40"></div>
+            <div class="pointer-events-none absolute -inset-3 rounded-full border border-neon/20"></div>
+            <img src="logo-round.png" alt="Z67" class="logo-pulse relative z-10 w-48 rounded-full sm:w-72 md:w-[22rem]" />
+          </div>
+        </div>
+
+        <div class="relative min-w-0">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-neon/30 bg-void-2/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.28em] text-neon">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-acid"></span>
+            Live contagion · Solana
+          </div>
+          <h1 class="glitch font-display text-6xl font-black italic leading-none tracking-tight text-white sm:text-7xl md:text-8xl" data-text="Z67">
+            Z67
+          </h1>
+          <p class="mt-2 font-display text-2xl font-extrabold italic tracking-[0.12em] text-neon glow-text sm:text-3xl">
+            MIND VIRUS
+          </p>
+          <p class="mt-6 max-w-xl text-lg font-medium leading-relaxed text-moss sm:text-xl">
+            The ultimate mind virus spreading across the chain. Once it infects your wallet, there’s no cure. Pure meme contagion.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump" target="_blank" rel="noopener noreferrer" class="btn-neon whitespace-nowrap rounded-md px-7 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.18em]">
+              Buy Now
+            </a>
+            <a href="https://dexscreener.com/solana/CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump" target="_blank" rel="noopener noreferrer" class="btn-ghost whitespace-nowrap rounded-md px-7 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.18em]">
+              Chart
+            </a>
+          </div>
+
+          <div class="ca-bar mt-8 flex flex-col gap-3 rounded-lg px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] uppercase tracking-[0.28em] text-neon/70">Contract Address</div>
+              <div id="caValue" class="mt-1 break-all font-mono text-sm text-lime sm:text-base">CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump</div>
+            </div>
+            <button id="copyBtn" type="button" class="btn-ghost inline-flex w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 font-body text-sm font-bold uppercase tracking-widest sm:w-auto">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy CA
+            </button>
+          </div>
+
+          <div class="mt-6 grid w-full min-w-0 grid-cols-3 gap-2 text-center sm:gap-3">
+            <div class="rounded-md border border-neon/15 bg-void-2/50 px-1 py-3 sm:px-2">
+              <div class="font-mono text-[9px] uppercase tracking-[0.16em] text-neon/70 sm:text-[10px] sm:tracking-[0.2em]">Name</div>
+              <div class="font-display text-sm font-bold text-white">Z67</div>
+            </div>
+            <div class="rounded-md border border-neon/15 bg-void-2/50 px-1 py-3 sm:px-2">
+              <div class="font-mono text-[9px] uppercase tracking-[0.16em] text-neon/70 sm:text-[10px] sm:tracking-[0.2em]">Symbol</div>
+              <div class="font-display text-sm font-bold text-white">$Z67</div>
+            </div>
+            <div class="rounded-md border border-neon/15 bg-void-2/50 px-1 py-3 sm:px-2">
+              <div class="font-mono text-[9px] uppercase tracking-[0.16em] text-neon/70 sm:text-[10px] sm:tracking-[0.2em]">Chain</div>
+              <div class="font-display text-sm font-bold text-white">Solana</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative border-y border-neon/20 bg-void-2/80">
+        <div class="overflow-hidden py-3">
+          <div class="marquee flex w-max gap-10 font-display text-[11px] font-bold uppercase tracking-[0.35em] text-neon">
+            <span>No cure</span><span>//</span><span>Mind virus</span><span>//</span><span>$Z67</span><span>//</span><span>Infected</span><span>//</span><span>Pure meme contagion</span><span>//</span><span>Spread the bull</span><span>//</span>
+            <span>No cure</span><span>//</span><span>Mind virus</span><span>//</span><span>$Z67</span><span>//</span><span>Infected</span><span>//</span><span>Pure meme contagion</span><span>//</span><span>Spread the bull</span><span>//</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="relative">
+      <img src="banner.jpg" alt="Z67 Mind Viruses banner" class="h-40 w-full object-cover sm:h-56 md:h-72 lg:h-80" />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-void/50 via-transparent to-void/50"></div>
+    </section>
+
+    <section id="infection" class="relative py-20 md:py-28">
+      <div class="mx-auto max-w-7xl px-4 md:px-6">
+        <div class="mb-12 max-w-3xl">
+          <p class="font-mono text-[11px] uppercase tracking-[0.35em] text-neon">01 — Patient Zero</p>
+          <h2 class="mt-3 font-display text-3xl font-extrabold italic text-white sm:text-5xl">
+            THE <span class="text-neon glow-text">INFECTION</span>
+          </h2>
+          <p class="mt-5 text-lg leading-relaxed text-moss">
+            Z67 is not a coin. It is a payload. A geometric bull skull carrying a neon strain that jumps wallet to wallet. It does not ask permission. It does not dump a whitepaper. It just spreads.
+          </p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-3">
+          <article class="card-hex rounded-xl p-6">
+            <img src="hex-virus.jpg" alt="" class="mb-4 h-16 w-16 rounded-full object-cover" />
+            <h3 class="font-display text-lg font-bold italic text-white">Contagion Vector</h3>
+            <p class="mt-2 text-moss">One swap is enough. $Z67 writes itself into your bag and starts broadcasting to every timeline it can reach.</p>
+          </article>
+          <article class="card-hex rounded-xl p-6">
+            <img src="logo-round.png" alt="" class="mb-4 h-16 w-16 rounded-full object-cover" />
+            <h3 class="font-display text-lg font-bold italic text-white">No Known Cure</h3>
+            <p class="mt-2 text-moss">Once it infects your wallet, there’s no cure. Charts, group chats, 3am refreshes — the virus runs the host.</p>
+          </article>
+          <article class="card-hex rounded-xl p-6">
+            <img src="bull-cursor.jpg" alt="" class="mb-4 h-16 w-16 rounded-full object-cover" />
+            <h3 class="font-display text-lg font-bold italic text-white">Bull Strain</h3>
+            <p class="mt-2 text-moss">Forged in acid green and black metal. The Z67 bull is the face of the outbreak — horns first, questions never.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="howtobuy" class="relative border-y border-neon/15 bg-void-2/40 py-20 md:py-28">
+      <div class="pointer-events-none absolute inset-0 opacity-20">
+        <img src="infection-bg.jpg" alt="" class="h-full w-full object-cover" />
+      </div>
+      <div class="relative mx-auto max-w-7xl px-4 md:px-6">
+        <div class="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.35em] text-neon">02 — Transmission</p>
+            <h2 class="mt-3 font-display text-3xl font-extrabold italic text-white sm:text-5xl">
+              HOW TO <span class="text-neon glow-text">BUY</span>
+            </h2>
+            <p class="mt-4 max-w-xl text-lg text-moss">Four steps. One chain. Get SOL, open the swap, and let $Z67 into the wallet. This is how the virus travels on Solana.</p>
+          </div>
+          <a href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump" target="_blank" rel="noopener noreferrer" class="btn-neon rounded-md px-6 py-3 font-display text-xs font-extrabold uppercase tracking-[0.2em]">
+            Buy $Z67 Now
+          </a>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <article class="relative overflow-hidden rounded-xl border border-neon/25 bg-void/80 p-6">
+            <div class="font-display text-6xl font-black italic leading-none step-num">01</div>
+            <h3 class="mt-4 font-display text-xl font-bold text-white">Get a Solana Wallet</h3>
+            <p class="mt-2 text-moss">Install Phantom or Solflare on mobile or desktop. Create a wallet and lock the seed phrase down. This is the host.</p>
+          </article>
+          <article class="relative overflow-hidden rounded-xl border border-neon/25 bg-void/80 p-6">
+            <div class="font-display text-6xl font-black italic leading-none step-num">02</div>
+            <h3 class="mt-4 font-display text-xl font-bold text-white">Load it with SOL</h3>
+            <p class="mt-2 text-moss">Buy SOL on any major exchange, then withdraw to your wallet address. Keep a little extra SOL for network fees.</p>
+          </article>
+          <article class="relative overflow-hidden rounded-xl border border-neon/25 bg-void/80 p-6">
+            <div class="font-display text-6xl font-black italic leading-none step-num">03</div>
+            <h3 class="mt-4 font-display text-xl font-bold text-white">Open the Swap</h3>
+            <p class="mt-2 text-moss">Hit <span class="text-neon">Buy Now</span> to launch pump.fun with SOL already set as input and $Z67 as output. Connect the wallet.</p>
+          </article>
+          <article class="relative overflow-hidden rounded-xl border border-neon/25 bg-void/80 p-6">
+            <div class="font-display text-6xl font-black italic leading-none step-num">04</div>
+            <h3 class="mt-4 font-display text-xl font-bold text-white">Swap SOL → $Z67</h3>
+            <p class="mt-2 text-moss">Choose the size of the dose, confirm the transaction, and you’re infected. No cure. Welcome to the outbreak.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="chart" class="relative py-20 md:py-28">
+      <div class="mx-auto max-w-7xl px-4 md:px-6">
+        <div class="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.35em] text-neon">03 — Vital Signs</p>
+            <h2 class="mt-3 font-display text-3xl font-extrabold italic text-white sm:text-5xl">
+              LIVE <span class="text-neon glow-text">CHART</span>
+            </h2>
+            <p class="mt-3 text-moss">Watch the strain move in real time on DexScreener.</p>
+          </div>
+          <a href="https://dexscreener.com/solana/CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump" target="_blank" rel="noopener noreferrer" class="btn-ghost rounded-md px-6 py-3 font-display text-xs font-extrabold uppercase tracking-[0.2em]">
+            Open Chart
+          </a>
+        </div>
+        <div class="chart-frame overflow-hidden rounded-xl bg-black">
+          <iframe
+            title="Z67 DexScreener chart"
+            src="https://dexscreener.com/solana/CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump?embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=0&chartType=usd&interval=15"
+            class="h-[420px] w-full md:h-[640px]"
+            style="border: 0"
+            allow="clipboard-write"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="spread" class="relative border-t border-neon/15 py-20 md:py-28">
+      <div class="mx-auto max-w-7xl px-4 md:px-6">
+        <div class="mb-12 text-center">
+          <p class="font-mono text-[11px] uppercase tracking-[0.35em] text-neon">04 — Vectors</p>
+          <h2 class="mt-3 font-display text-3xl font-extrabold italic text-white sm:text-5xl">
+            SPREAD THE <span class="text-neon glow-text">VIRUS</span>
+          </h2>
+          <p class="mx-auto mt-4 max-w-2xl text-lg text-moss">The chain is the bloodstream. Telegram and X are the cough. Join the infected and keep Z67 moving.</p>
+        </div>
+
+        <div class="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
+          <a href="https://t.me/Z67sol" target="_blank" rel="noopener noreferrer" class="card-hex group flex items-center gap-4 rounded-xl p-6 transition hover:-translate-y-1">
+            <img src="tg.png" alt="Telegram" class="h-14 w-14 object-contain" />
+            <div>
+              <div class="font-display text-lg font-bold text-white">Telegram</div>
+              <div class="font-mono text-xs text-neon">t.me/Z67sol</div>
+            </div>
+          </a>
+          <a href="https://x.com/Z67sol" target="_blank" rel="noopener noreferrer" class="card-hex group flex items-center gap-4 rounded-xl p-6 transition hover:-translate-y-1">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full border border-neon/30 bg-void">
+              <img src="x.png" alt="X" class="h-8 w-8 object-contain" />
+            </span>
+            <div>
+              <div class="font-display text-lg font-bold text-white">X / Twitter</div>
+              <div class="font-mono text-xs text-neon">x.com/Z67sol</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="mx-auto mt-10 flex max-w-3xl flex-wrap items-center justify-center gap-3">
+          <a href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump" target="_blank" rel="noopener noreferrer" class="btn-neon rounded-md px-8 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.22em]">
+            Buy Now
+          </a>
+          <a href="https://dexscreener.com/solana/CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump" target="_blank" rel="noopener noreferrer" class="btn-ghost rounded-md px-8 py-3.5 font-display text-xs font-extrabold uppercase tracking-[0.22em]">
+            Chart
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-neon/20 bg-void">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 md:flex-row md:px-6">
+      <div class="flex items-center gap-3">
+        <img src="logo-round.png" alt="Z67" class="h-10 w-10 rounded-full" />
+        <div>
+          <div class="font-display text-sm font-bold tracking-[0.2em] text-white">Z67</div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-neon/70">Pure meme contagion</div>
+        </div>
+      </div>
+      <p class="text-center text-sm text-moss">$Z67 is a meme. Not financial advice. Once infected, there’s no cure.</p>
+      <div class="flex items-center gap-3">
+        <a href="https://t.me/Z67sol" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="tg.png" alt="" class="h-8 w-8" /></a>
+        <a href="https://x.com/Z67sol" target="_blank" rel="noopener noreferrer" aria-label="X" class="flex h-8 w-8 items-center justify-center"><img src="x.png" alt="" class="h-5 w-5" /></a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[100] -translate-x-1/2 translate-y-4 rounded-md border border-neon/40 bg-void-2 px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] text-neon opacity-0 shadow-neon transition"></div>
+
+  <script>
+    const CA = "CR9vFRAbC6m3enGP7bTtoqEE12zetkwHbkFg95Dvpump";
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+    const copyBtn = document.getElementById("copyBtn");
+    const toast = document.getElementById("toast");
+
+    const shot = new URLSearchParams(location.search).get("shot");
+    if (shot) {
+      const target = document.getElementById(shot);
+      if (target) {
+        document.documentElement.style.scrollBehavior = "auto";
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+      }
+    }
+
+    menuBtn.addEventListener("click", () => {
+      mobileNav.classList.toggle("hidden");
+    });
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => mobileNav.classList.add("hidden"));
+    });
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 1800);
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(CA);
+        showToast("CA copied — " + CA);
+      } catch (err) {
+        const range = document.createRange();
+        range.selectNode(document.getElementById("caValue"));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand("copy");
+        sel.removeAllRanges();
+        showToast("CA copied — " + CA);
+      }
+    });
+
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let dots = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    function spawn() {
+      dots = Array.from({ length: 48 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.4,
+        s: Math.random() * 0.35 + 0.08,
+        a: Math.random() * 0.45 + 0.12,
+      }));
+    }
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      dots.forEach((d) => {
+        d.y -= d.s;
+        if (d.y < -4) {
+          d.y = canvas.height + 4;
+          d.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(0,255,102," + d.a + ")";
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    }
+    resize();
+    spawn();
+    tick();
+    window.addEventListener("resize", () => {
+      resize();
+      spawn();
+    });
+  </script>
+</body>
+</html>
